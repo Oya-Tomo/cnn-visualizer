@@ -1,0 +1,1 @@
+docker compose --file docker/train/compose.yml up --build

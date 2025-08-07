@@ -1,0 +1,19 @@
+services:
+  train:
+    container_name: "cnn-visualizer-train"
+    build: .
+    tty: true
+    volumes:
+      - ../../:/workspace
+      - venv:/workspace/.venv
+    network_mode: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [utility, compute, video]
+
+volumes:
+  venv:
+    driver: "local"
